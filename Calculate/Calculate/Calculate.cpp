@@ -3,7 +3,28 @@
 #include<vector>
 
 using namespace std;
-
+void Plus(vector<int> a)
+{
+	int i = 0;
+	int sum = 0;
+	while (i < a.size())
+	{
+		sum = sum + a[i];
+		i++;
+	}
+	cout << sum << endl;
+}
+void Plus(vector<int> a)
+{
+	int i = 0;
+	int minus = 0;
+	while (i < a.size())
+	{
+		minus = a[i] - minus;
+		i++;
+	}
+	cout << minus << endl;
+}
 void Der(vector<char> b)
 {
 	int first;
