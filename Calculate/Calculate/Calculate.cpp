@@ -1,9 +1,10 @@
 #include<iostream>
 #include<string>
+#include<vector>
 
 using namespace std;
 
-void Der(char b[])
+void Der(vector<char> b)
 {
 	int first;
 	int i = 0;
@@ -22,22 +23,48 @@ void Der(char b[])
 	}
 	int ini = first * exp;
 	///// OUTPUT ////////////////
-	cout << "d/dx of ";
-	for (int y = 0; y < 4; y++)
-	{
-		cout << b[y];
-	}
-	cout << " is: " << ini << b[i] <<"^"<< exp - 1;
+	cout << ini << b[i] <<"^"<< exp - 1;
 	///// OUTPUT ////////////////
 }
 int main()
 {
-	cout << "\n Enter Your Function\n(One Char at a time)\n[MAX 4 Character]  ";
-	char S[4];
-	for (int i = 0;i < 4; i++)
+	cout << "\n Enter Your Function:  ";
+	string function;
+	getline(cin ,function);
+	vector<char>S(function.size());
+	for (int i = 0;i < function.size(); i++)
 	{
-		cin >> S[i];
+		S[i] = function[i];
 	}
-	Der(S);
-	
+	int r = 0;
+	vector<char> ini;
+	bool was_space = false;
+	while (r != function.size())
+	{
+		if (S[r] == ' ')
+		{
+			was_space = true;
+		}
+		else if (S[r] == '+')
+		{
+			break;
+		}
+		else
+		{
+			ini.push_back(S[r]);
+		}
+		r++;
+	}
+	if (was_space = true) { r = r + 2;}
+	vector<char> lst;
+	while (r != function.size())
+	{
+		lst.push_back(S[r]);
+		r++;
+	}
+	cout << "\n d/dx of " << function << " is: ";
+	Der(ini);
+	cout << " + ";
+	Der(lst);
+	cout << endl;
 }
